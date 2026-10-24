@@ -393,6 +393,12 @@ test=testMirrorSync.py
 source-dir=CsmakeCore/
 resource-dir=%(WORKING)s/CsmakeCore/tests
 
+[TestPython@AllShellPassEnvTests]
+test-dir=CsmakeCore/tests/ShellPassEnv/
+test=test*_*.py
+source-dir=CsmakeCore/
+resource-dir=%(WORKING)s/CsmakeCore/tests/ShellPassEnv
+
 [command@test]
 description=Run testing
 000=test-FileInstance
@@ -411,6 +417,7 @@ description=Run testing
 013=test-PreflightCheck
 014=test-Generations
 015=test-MirrorSync
+016=AllShellPassEnvTests
 
 [command@test-filetracker]
 description=Run all file tracker testing
@@ -427,6 +434,10 @@ description=Run all secret provider unit tests
 [command@test-moduledoc]
 description=Run the module documentation parser unit tests
 000=test-ModuleDoc
+
+[command@test-shellpassenv]
+description=Run all ShellPassEnv unit tests
+000=AllShellPassEnvTests
 
 ######################################################
 # Shared macOS installmap (used by HomebrewFormula and ApplePackage)
