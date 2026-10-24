@@ -239,6 +239,14 @@ class testShellPassEnv_commandLine(_ShellPassEnvTestCase):
             # only acceptable as a fallback behind python3
             self.assertLess(line.index('python3 -c'), barePython.start())
 
+    def test_call_environmentDumpIsGroupedBehindTheUserCommand(self):
+        # 'a && b && x || y' also runs y when a fails, which would dump
+        # (and report) an environment for a failed script.  Keeping the
+        # fallback inside a { ...; } group keeps the whole chain
+        # 'user command && ... && { try python3 || try python; }'
+        line = self._popenCall().command[-1]
+        self.assertRegex(line, r'&& \{ python3 .*\|\| python .*; \}$')
+
     def test_call_everyInterpreterGetsTheSameSnippet(self):
         snippets = _snippetsIn(self._popenCall().command[-1])
         self.assertEqual(1, len(set(snippets)))
