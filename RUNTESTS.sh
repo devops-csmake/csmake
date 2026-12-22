@@ -165,6 +165,7 @@ fi
 #This reports the coverage in a sane way
 dounit test-filetracker
 dounit test-csmakemodule
+dounit test-shellpassenv
 
 python3 -m CsmakeCore._vendor.coverage erase
 
